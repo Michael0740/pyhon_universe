@@ -3,21 +3,25 @@ print('--BEM-VINDO A NOSSA LOJA TECH--')
 class vendas:
     def __init__(self,produto,preco,desconto):
         self.produto = produto 
-        self.preco = preco 
+        self._preco = preco 
         self.desconto = desconto
-    def info_vendas(self):
-        return f'produto:{self.produto}, preco:{self.preco}, desconto:{self.desconto}'
+    @property
+    def preco(self):
+        return self._preco
+    @preco.setter
+    def preco(self, valor_preco):
+        if valor_preco < 0: 
+            raise ValueError ("O preço não pode ser negativo")
+        self._preco = valor_preco 
     
-    def descontos(self):
-        if self.preco > 300:
-            
-          print(f'você recebeu um desconto de 10%  ')
-          total_preco = self.preco/0.1 
-          print('você vai pagar',+total_preco )
-        else: 
-            print('Não há desconto')
-            
-        
-resultado = vendas('HP elitBook',400, '10%')
-print(resultado.descontos())
-     
+    
+def main():
+    vender = vendas ('bloco de notas',0,'20%')
+    print (f'{vender.preco}')
+
+if __name__=='__main__':
+    main()
+
+    
+    
+
