@@ -5,5 +5,5 @@ target = 9
 def two_sum(numeros, target):
     position = []
     for c in range(len(numeros)):
+        ...
        
-two_sum(numeros, target)

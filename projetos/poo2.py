@@ -10,6 +10,8 @@ class Produto:
         self.preco = preco
         self.validade = validade
         self.estoque = estoque
+        
+    
 
     def info_produto(self):
         return (
